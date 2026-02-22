@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIRAL ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:black;
+  color:white;
+}
+
+/* Intro */
+.intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:15;
+  animation:fadeOut 3s forwards;
+  animation-delay:3s;
+}
+
+.intro h1{
+  font-size:55px;
+  color:red;
+  animation:pulse 2s infinite;
+}
+
+@keyframes fadeOut{
+  to{opacity:0; visibility:hidden;}
+}
+
+@keyframes pulse{
+  0%{text-shadow:0 0 10px red;}
+  50%{text-shadow:0 0 40px red;}
+  100%{text-shadow:0 0 10px red;}
+}
+
+/* Slideshow */
+.background{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-4;
+}
+
+.background img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  animation:fadeZoom 70s infinite;
+}
+
+.background img:nth-child(1){ animation-delay:0s; }
+.background img:nth-child(2){ animation-delay:5s; }
+.background img:nth-child(3){ animation-delay:10s; }
+.background img:nth-child(4){ animation-delay:15s; }
+.background img:nth-child(5){ animation-delay:20s; }
+.background img:nth-child(6){ animation-delay:25s; }
+.background img:nth-child(7){ animation-delay:30s; }
+.background img:nth-child(8){ animation-delay:35s; }
+.background img:nth-child(9){ animation-delay:40s; }
+.background img:nth-child(10){ animation-delay:45s; }
+.background img:nth-child(11){ animation-delay:50s; }
+.background img:nth-child(12){ animation-delay:55s; }
+.background img:nth-child(13){ animation-delay:60s; }
+.background img:nth-child(14){ animation-delay:65s; }
+
+@keyframes fadeZoom{
+  0%{opacity:0; transform:scale(1);}
+  5%{opacity:1;}
+  18%{opacity:1; transform:scale(1.08);}
+  23%{opacity:0;}
+  100%{opacity:0;}
+}
+
+/* Lighter Overlay */
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.6));
+  z-index:-3;
+}
+
+/* Snow */
+.snow{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  pointer-events:none;
+}
+
+.snow span{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  opacity:0.6;
+  animation:snowFall linear infinite;
+}
+
+@keyframes snowFall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(100vh);}
+}
+
+/* Hearts */
+.hearts{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.hearts span{
+  position:absolute;
+  animation:floatUp 10s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* Content */
+.container{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.card{
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(10px);
+  padding:60px;
+  border-radius:30px;
+  box-shadow:0 0 60px rgba(255,0,0,0.5);
+  max-width:900px;
+}
+
+.card h1{
+  font-size:65px;
+  color:red;
+  margin-bottom:25px;
+  animation:pulse 3s infinite;
+}
+
+.message{
+  font-size:22px;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+
+button{
+  padding:15px 45px;
+  border:none;
+  border-radius:50px;
+  background:red;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:darkred;
+  transform:scale(1.08);
+}
+
+.hidden{
+  display:none;
+  font-size:22px;
+  line-height:1.8;
+  margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+  <h1>For HIRAL ❤️</h1>
+</div>
+
+<div class="background">
+  <img src="img1.jpg">
+  <img src="img2.jpg">
+  <img src="img3.jpg">
+  <img src="img4.jpg">
+  <img src="img5.jpg">
+  <img src="img6.jpg">
+  <img src="img7.jpg">
+  <img src="img8.jpg">
+  <img src="img9.jpg">
+  <img src="img10.jpg">
+  <img src="img11.jpg">
+  <img src="img12.jpg">
+  <img src="img13.jpg">
+  <img src="img14.jpg">
+</div>
+
+<div class="overlay"></div>
+
+<div class="snow">
+<script>
+for(let i=0;i<80;i++){
+  let snow=document.createElement("span");
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.animationDuration=(6+Math.random()*8)+"s";
+  snow.style.opacity=Math.random();
+  document.querySelector(".snow").appendChild(snow);
+}
+</script>
+</div>
+
+<div class="hearts">
+<script>
+for(let i=0;i<35;i++){
+  let heart=document.createElement("span");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(12+Math.random()*18)+"px";
+  heart.style.animationDuration=(8+Math.random()*8)+"s";
+  document.querySelector(".hearts").appendChild(heart);
+}
+</script>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click",function(){
+  document.getElementById("bgMusic").play();
+},{once:true});
+</script>
+
+<div class="container">
+  <div class="card">
+    <h1>HIRAL ❤️</h1>
+
+    <div class="message">
+      I am extremely sorry for making you hurt every time by my actions.  
+      You deserve love, peace and happiness — always.
+    </div>
+
+    <button onclick="showMessage()">Forgive Me ❤️</button>
+
+    <div class="hidden" id="extraMessage">
+      <br>
+      You are my forever. My everything. And I promise to grow better for you.
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showMessage(){
+  document.getElementById("extraMessage").style.display="block";
+}
+</script>
+
+</body>
+</html>
